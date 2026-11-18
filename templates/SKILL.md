@@ -19,6 +19,10 @@ For each tool, explain its purpose and when to use it.
 
 Do not assume a tool is available unless it is exposed by the environment.
 
+## Output rules
+
+A set of rules describing which data should not be added in skill result.
+
 ## Workflow
 
 Describe how to accomplish the task.

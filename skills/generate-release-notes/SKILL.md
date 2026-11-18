@@ -32,6 +32,36 @@ The following MCP tools are required for this task:
 
 If multiple MCP servers expose tools with identical names, identify the appropriate server and use its tools consistently throughout the workflow.
 
+## Output rules (apply to all stages)
+
+The data returned by the tools is working material for the analysis. It is not content for the release notes. The final release notes are read by people who do not know how the tools work, so they must describe changes in business and Salesforce terms only.
+
+Never include the following in the release notes:
+
+- Tool parameter names and their values, for example `selectAll`, `ignoreWarnings`, `isPartialProfileDeploy`, `selectAllDestructiveChanges`, `destructiveChangeIds`, `isVlocityLwcActivation`, or `dataKitActivationIsEnabled`.
+- Field names and raw values from tool responses, for example `exception: null`, `fHash`, `headCommit`, `status: Completed`, `type: merge`, or `count`.
+- Internal numeric identifiers: job (activity) IDs, deployment IDs, commit IDs, component version IDs, topology IDs, tracker IDs, branch IDs, organization IDs, and internal assignment IDs.
+- Commit hashes, file content hashes, and Salesforce external IDs.
+- Phrases that expose how the data was collected, for example "the tool returned no rows" or "list_assignments found nothing".
+
+Translate such data into plain language instead:
+
+- Instead of "`selectAll: false`, component id 4741", write "one component was deployed".
+- Instead of "`exception: null`", write "the deployment completed without errors", or omit the statement if it adds nothing.
+- Instead of "deploy job #414" or "commit #21", write "this deployment" or "the merge of branch X into branch Y".
+- Instead of a destructive-changes flag, write "no components were removed", and only when the data supports it.
+
+The following are allowed and encouraged, because they describe the change itself:
+
+- Release date (the date the deployment completed).
+- Source branch name, merged branch names, and target organization name.
+- Component names and metadata types (for example `TestClass`, ApexClass), and the API version when it matters to readers.
+- User story identifiers and titles as they appear in the tracker (for example `STRY0010002`), because readers recognize them.
+- Author names, when they help explain who made a change.
+- Short descriptions of what the code or metadata does, based on the retrieved content.
+
+If an internal identifier is the only way to point to something, describe it by name or by purpose instead.
+
 ## Workflow
 
 ### STAGE 1: Specify Required Parameters
