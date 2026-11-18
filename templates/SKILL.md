@@ -3,6 +3,8 @@ name: template-skill
 description: >
   Describe what this skill does and when it should be used.
   Include the primary user intent and relevant trigger conditions.
+metadata:
+  internal: true
 ---
 
 ## When to use
