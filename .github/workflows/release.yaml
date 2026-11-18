@@ -38,5 +38,4 @@ jobs:
         run: |
           gh release create "$TAG" \
             dist/*.zip \
-            --title "$TAG" \
-            --generate-notes
+            --title "$TAG"
