@@ -20,6 +20,10 @@ jobs:
         run: node scripts/build-skill-zips.mjs
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
-        with:
-          files: dist/*.zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/*.zip \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
