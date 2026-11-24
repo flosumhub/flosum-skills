@@ -6,6 +6,28 @@ These skills give AI assistants repeatable workflows for working with Flosum Dev
 - [Skills directory](skills/) contains the installable skills.
 - [Skill template](templates/) provides a starting point for writing a skill.
 
+## Contributing
+
+Make all repository changes on a separate branch created from `main`. Open a pull request and merge the changes into `main` through that pull request.
+
+### Skill structure
+
+Create new skills only under `skills/`. Give each skill its own directory, `skills/<skill-name>/`, and follow the [skill template](templates/SKILL.md).
+
+- Put `SKILL.md` at the root of the skill directory. Start it with YAML front matter containing `name` and `description`. Match `name` to the directory name and explain in `description` what the skill does and when to use it.
+- In the body of `SKILL.md`, describe when to use the skill, the workflow, output rules and requirements, and how to handle errors. List the MCP tools the skill needs and explain when to use each one.
+- Keep any supporting files inside the skill directory, for example in `templates/`, `references/`, `examples/`, `assets/`, or `scripts/`. If the skill includes supporting files, document their purpose and reference them using paths relative to the skill directory.
+
+### Publishing a release
+
+After the pull request is merged into `main`, run the [Release workflow](.github/workflows/release.yaml) in GitHub Actions.
+
+1. Open **Actions → Release → Run workflow**.
+2. Select `main`, enter a new release tag such as `v1.2.0`, and click **Run workflow**.
+3. Once the workflow succeeds, open the GitHub release for that tag and verify that its **Assets** include one ZIP archive per skill.
+
+The workflow builds the ZIP archives from `skills/`, tags the selected commit, creates a GitHub release, and attaches the archives.
+
 ## Before you start
 
 Get the full MCP server URL for your Flosum environment, including any required path. If your environment uses a pre-registered OAuth client, configure a Connected App in Flosum **Global Settings** for the authorization code flow and allow refresh tokens. Register the redirect URL for your client using the instructions below.
