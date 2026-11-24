@@ -1,41 +1,44 @@
-# Skills
+# Flosum DevOps skills
 
-Skills are folders of instructions, scripts and resource which compatible AI instrument (Claude Web, Claude Code, Codex, and etc.) loads dynamically to improve performance on specialized tasks. Skills teach AI how to do specific tasks in repeatable way. The most preferable way of their use are complex actions like reports creating, analyzing and code writing.
+These skills give AI assistants repeatable workflows for working with Flosum DevOps. Each skill lives in its own directory and uses a `SKILL.md` file for instructions and metadata. Running the workflows requires a connection to the Flosum DevOps MCP server.
 
-# About This Repository
+- [Generate release notes](skills/generate-release-notes/SKILL.md) summarizes changes in a Salesforce deployment or branch using deployment history, work items, commits, and metadata changes.
+- [Skills directory](skills/) contains the installable skills.
+- [Skill template](templates/) provides a starting point for writing a skill.
 
-This repository contains Flosum Devops skills designed to interact with Flosum Devops MCP server. To use any of skills in this repository your AI instrument should be connected with Flosum Devops MCP server.
+## Before you start
 
-Each skill is self-contained in its own folder with a `SKILL.md` file containing the instructions and metadata that AI uses. Browse through these skills to get inspiration for your own skills or to understand different patterns and approaches.
+Get the full MCP server URL for your Flosum environment, including any required path. If your environment uses a pre-registered OAuth client, configure a Connected App in Flosum **Global Settings** for the authorization code flow and allow refresh tokens. Register the redirect URL for your client using the instructions below.
 
-# Skill Sets
+## Codex CLI
 
-- [./skills](./skills): Real skills for performing different interactions with Flosum Devops
-- [./template](./template): Skill template
+1. If you are registering a fixed redirect URL, add these top-level settings to `~/.codex/config.toml` and register `http://127.0.0.1:43123/callback` in the Flosum Connected App. You can use a different free port if you update both settings and the Connected App.
 
-# How to use
+   ```toml
+   mcp_oauth_callback_port = 43123
+   mcp_oauth_callback_url = "http://127.0.0.1:43123/callback"
+   ```
 
-## Claude Web Example
+2. Register the MCP server and complete OAuth sign-in if prompted. Use `codex mcp login flosum` if you still need to sign in.
 
-### Connect Flosum Devops MCP server
+   ```bash
+   codex mcp add flosum --url '<flosum-mcp-url>'
+   codex mcp login flosum
+   ```
 
-1. Open your Flosum Global Settings and configure a Connected App. Choose authorization_code and refresh_token scopes. Don't forget to specify a callback url (or redirect url in AI documentation). For Claude Web it is https://claude.ai/api/mcp/auth_callback.
-2. Open your Claude Web.
-3. Open Customize -> Connectors tab.
-4. Press Add.
-5. Specify MCP server url (for example https://devops-us.flosum.app) and complete connection. If you are asked to login into Flosum do it.
+   For a pre-registered client, pass `--oauth-client-id` to `codex mcp add`. Pass `--oauth-client-secret` if the Connected App issued a secret.
 
-### Register skills
+3. With Node.js and npm installed, run this command from your project directory to install the release-notes skill. Add `-g` to install it for your user account.
 
-1. Open the skills repository and open latest release. It can be found on right side bar.
-2. In Assets section find skills you want to use and download them. They are stored in form of archived because Claude Web accepts such format.
-3. Open your Claude Web.
-4. Open Customize -> Skills tab.
-5. Press Add -> Upload a skill.
-6. Choose a skill archive and complete uploading.
-7. Repeat steps 5 and 6 for all skills you downloaded.
-8. Now you are able to use all added skills.
+   ```bash
+   npx skills add https://github.com/flosumhub/flosum-skills.git -a codex --skill generate-release-notes
+   ```
 
-## Codex Example
+4. In Codex, run `/mcp` to check the connection, then ask for release notes for a specific Flosum deployment or branch.
 
-With minor changes this example will work for other AI CLI's.
+## Claude on the web
+
+1. Open **Customize → Connectors → Add → Add custom connector**. Enter a name and your full Flosum MCP server URL.
+2. If you use your own OAuth client, register `https://claude.ai/api/mcp/auth_callback` in the Flosum Connected App, then enter the Client ID and the Client Secret if one was issued. Complete sign-in and enable the connector in your conversation. [Claude connector setup](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+3. Download `generate-release-notes.zip` from the **Assets** section of a [GitHub release](https://github.com/flosumhub/flosum-skills/releases).
+4. Open **Customize → Skills → + → Create skill → Upload a skill** and select the ZIP. Enable the skill and ask Claude for release notes for a specific Flosum deployment or branch. [Claude skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
