@@ -17,13 +17,14 @@ Specify any important exclusions to avoid incorrect activation.
 
 List MCP tools relevant to this workflow, if any.
 
-For each tool, explain its purpose and when to use it.
+For tools you want to use in not standard way provide additional description.
 
 Do not assume a tool is available unless it is exposed by the environment.
 
 ## Output rules
 
-A set of rules describing which data should not be added in skill result.
+A set of rules describing which data should not or should be added in skill result.
+If result format is too complex move it in separate file and add in Resources section.
 
 ## Workflow
 

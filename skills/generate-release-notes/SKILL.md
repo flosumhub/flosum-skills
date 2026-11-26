@@ -20,15 +20,15 @@ Do not use this skill when the user only needs a concise overview of branch acti
 
 The following MCP tools are required for this task:
 
-1. `list_topologies` — retrieves available topologies that define where the user's data is stored.
-2. `get_activity` — retrieves details of a specific job, including deployment job metadata.
-3. `list_activity` — retrieves historical jobs, including previous deployments and merge jobs.
-4. `list_trackers` — retrieves connected issue trackers and their types.
-5. `list_assignments` — retrieves user story assignments associated with branches and merge jobs.
-6. `get_assignment` — retrieves detailed descriptions of user story assignments.
-7. `list_commits` — retrieves commits within a specified branch and date range.
-8. `list_commit_components` — retrieves components added, updated, or deleted by a specific commit.
-9. `get_component_version` — retrieves the content of a specific component version.
+1. `list_topologies`
+2. `get_activity`
+3. `list_activities`
+4. `list_trackers`
+5. `list_assignments`
+6. `get_assignment`
+7. `list_commits`
+8. `list_commit_components`
+9. `get_component_version`
 
 If multiple MCP servers expose tools with identical names, identify the appropriate server and use its tools consistently throughout the workflow.
 
