@@ -107,7 +107,7 @@ The source branch ID and creation date will be used to identify the commits incl
 
 ### STAGE 3. Collect information about activities after the previous deployment
 
-Call `list_activity` to retrieve jobs created before the investigated deployment and after the previous successful deployment.
+Call `list_activities` to retrieve jobs created before the investigated deployment and after the previous successful deployment.
 
 Use the following filters:
 
