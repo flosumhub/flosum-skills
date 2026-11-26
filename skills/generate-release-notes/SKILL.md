@@ -14,7 +14,7 @@ Use this skill in the following situations:
 1. A user requests release notes for a specific deployment or branch.
 2. A user requests a detailed summary of features, fixes, and other changes deployed to a Salesforce organization.
 
-Do not use this skill when the user only needs a concise overview of branch activity, such as commits, merges, deployments, or other job history. Use an appropriate activity-summary workflow instead.
+Do not use this skill when the user only needs a concise overview of branch activity, such as commits, merges, deployments, or the history of other jobs. Use an appropriate activity-summary workflow instead.
 
 ## Tools
 
@@ -34,63 +34,63 @@ If multiple MCP servers expose tools with identical names, identify the appropri
 
 ## Output rules (apply to all stages)
 
-The data returned by the tools is working material for the analysis. It is not content for the release notes. The final release notes are read by people who do not know how the tools work, so they must describe changes in business and Salesforce terms only.
+The data returned by the tools is for analysis only. The final release notes are read by people who do not know how the tools work, so they must describe changes in business and Salesforce terms only.
 
 Never include the following in the release notes:
 
-- Tool parameter names and their values, for example `selectAll`, `ignoreWarnings`, `isPartialProfileDeploy`, `selectAllDestructiveChanges`, `destructiveChangeIds`, `isVlocityLwcActivation`, or `dataKitActivationIsEnabled`.
-- Field names and raw values from tool responses, for example `exception: null`, `fHash`, `headCommit`, `status: Completed`, `type: merge`, or `count`.
+- Tool parameter names and their values, such as `selectAll`, `ignoreWarnings`, `isPartialProfileDeploy`, `selectAllDestructiveChanges`, `destructiveChangeIds`, `isVlocityLwcActivation`, or `dataKitActivationIsEnabled`.
+- Field names and raw values from tool responses, such as `exception: null`, `fHash`, `headCommit`, `status: Completed`, `type: merge`, or `count`.
 - Internal numeric identifiers: job (activity) IDs, deployment IDs, commit IDs, component version IDs, topology IDs, tracker IDs, branch IDs, organization IDs, and internal assignment IDs.
 - Commit hashes, file content hashes, and Salesforce external IDs.
-- Phrases that expose how the data was collected, for example "the tool returned no rows" or "list_assignments found nothing".
+- Phrases that expose how the data was collected, such as "the tool returned no rows" or "list_assignments found nothing".
 
 Translate such data into plain language instead:
 
-- Instead of "`selectAll: false`, component id 4741", write "one component was deployed".
+- Instead of "`selectAll: false`, component ID 4741", write "one component was deployed".
 - Instead of "`exception: null`", write "the deployment completed without errors", or omit the statement if it adds nothing.
 - Instead of "deploy job #414" or "commit #21", write "this deployment" or "the merge of branch X into branch Y".
-- Instead of a destructive-changes flag, write "no components were removed", and only when the data supports it.
+- Instead of a destructive-changes flag, write "no components were removed" only when the data supports it.
 
-The following are allowed and encouraged, because they describe the change itself:
+The following are allowed and encouraged because they describe the change itself:
 
 - Release date (the date the deployment completed).
 - Source branch name, merged branch names, and target organization name.
-- Component names and metadata types (for example `TestClass`, ApexClass), and the API version when it matters to readers.
-- User story identifiers and titles as they appear in the tracker (for example `STRY0010002`), because readers recognize them.
+- Component names and metadata types (for example, `TestClass` and `ApexClass`), and the API version when it matters to readers.
+- User story identifiers and titles as they appear in the tracker (for example, `STRY0010002`), because readers recognize them.
 - Author names, when they help explain who made a change.
 - Short descriptions of what the code or metadata does, based on the retrieved content.
 
-If an internal identifier is the only way to point to something, describe it by name or by purpose instead.
+If an internal identifier is the only way to point to something, describe it by name or purpose instead.
 
 ## Workflow
 
-### STAGE 1: Specify Required Parameters
+### STAGE 1. Specify required parameters
 
 Identify the MCP tools available for this task and determine which MCP server provides each required tool.
 
 Collect the following parameters:
 
 - **Topology ID** — identifies the topology containing the relevant deployment and branch data.
-- **Deployment Job ID** — identifies the deployment for which release notes must be generated.
+- **Deployment Activity ID** — identifies the deployment for which release notes must be generated. This ID is also known as the job ID.
 
 If the user does not specify a topology ID or name:
 
 1. Call `list_topologies` to retrieve available topologies.
 2. If exactly one topology is returned, use it automatically.
 3. If multiple topologies are returned, ask the user to select one.
-4. If no topology is returned, inform the user that no available topology was found and stop the investigation.
+4. If no topology is returned, tell the user that no topologies are available and stop the investigation.
 
-If the deployment job ID is not provided, ask the user to supply it.
+If the deployment job ID is missing, ask the user for it and tell them they can find it in the header of the deployment results page.
 
 Do not proceed until all required parameters have been identified.
 
-### STAGE 2. Get investigated deployment job details
+### STAGE 2. Get details for the deployment job under investigation
 
 Call `get_activity` using the provided topology ID and deployment job ID.
 
 Verify that the retrieved job:
 
-- Has the `Deploy` or `Quick Deploy` type.
+- Has a job type of `Deploy` or `Quick Deploy`.
 - Has a successful status.
 
 If the job type is not `Deploy` or `Quick Deploy`, or its status indicates failure, stop the investigation and inform the user that release notes cannot be generated for the specified job.
@@ -105,7 +105,7 @@ If the job is valid, remember the following information:
 
 The source branch ID and creation date will be used to identify the commits included in the deployment.
 
-### STAGE 3. Collect information about activities after previous deployment
+### STAGE 3. Collect information about activities after the previous deployment
 
 Call `list_activity` to retrieve jobs created before the investigated deployment and after the previous successful deployment.
 
@@ -115,7 +115,7 @@ Use the following filters:
 - Types — `Merge`, `Deploy`, and `Quick Deploy`.
 - End date — the creation date of the investigated deployment job.
 
-Retrieve jobs in descending order by job ID, so that the most recent jobs are processed first.
+Retrieve jobs in descending order by job ID so that the most recent jobs are processed first.
 
 The tool returns a maximum of 200 records per request.
 
@@ -126,7 +126,7 @@ If exactly 200 records are returned and no previous deployment has been found:
 1. Identify the oldest job in the current result.
 2. Use its creation date as the `endDate` filter for the next request.
 3. Retrieve the next batch of jobs.
-4. Repeat until a previous successful `Deploy` or `Quick Deploy` job is found, or fewer than 200 records are returned.
+4. Repeat until a previous successful `Deploy` or `Quick Deploy` job is found or fewer than 200 records are returned.
 
 When processing the results:
 
@@ -137,17 +137,17 @@ When processing the results:
 
 Do not include jobs created after the investigated deployment.
 
-### STAGE 4. Collect types of connected trackers
+### STAGE 4. Collect the types of connected trackers
 
 Call `list_trackers` to retrieve all connected issue trackers for the selected topology.
 
-Extract and remember unique tracker type values.
+Record each distinct tracker type.
 
 Use only unique tracker types in subsequent `list_assignments` requests.
 
 If no trackers are connected, continue the investigation without user story information.
 
-### STAGE 5. Collect all user stories associated with merge jobs source branches
+### STAGE 5. Collect all user stories associated with the source branches of merge jobs
 
 For each merge job identified in STAGE 3:
 
@@ -158,13 +158,9 @@ For each merge job identified in STAGE 3:
 
 The `list_assignments` tool supports only one tracker type per request.
 
-Therefore, make a separate request for every combination of:
+Make a separate request for each combination of merge job, source branch, and tracker type.
 
-- Merge job.
-- Source branch.
-- Tracker type.
-
-Use the merge job creation date as the upper time boundary when retrieving assignments.
+Use the merge job's creation date as the upper time boundary when retrieving assignments.
 
 Remember every returned user story assignment and associate it with:
 
@@ -237,7 +233,7 @@ Do not assume that a component was deleted solely because its content could not 
 
 Analyze all information collected during the previous stages and generate release notes using the template provided in `templates/release-notes.md`.
 
-The analysis must correlate three information sources:
+The analysis must correlate information from three sources:
 
 1. **User stories** — explain the business purpose and expected behavior of the changes.
 2. **Commits** — provide implementation context and identify the changes introduced during the deployment period.
@@ -259,4 +255,4 @@ Follow the structure, formatting, and content requirements defined in `templates
 
 ## Resources
 
-- templates/release-notes.md contains a template for final release notes.
+- [Release notes template](templates/release-notes.md)
