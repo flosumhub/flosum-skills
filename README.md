@@ -1,6 +1,8 @@
 # Flosum DevOps skills
 
-These skills give AI assistants repeatable workflows for working with Flosum DevOps. Each skill lives in its own directory and uses a `SKILL.md` file for instructions and metadata. Running the workflows requires a connection to the Flosum DevOps MCP server.
+These skills give AI assistants repeatable workflows for working with Flosum DevOps. Each skill lives in its own directory and uses a `SKILL.md` file for instructions and metadata.
+
+The skills in this repository follow the open [Agent Skills format](https://agentskills.io/home) and are compatible with any CLI or web interface that supports it. Running the workflows requires a connection to the Flosum DevOps MCP server.
 
 - [Generate release notes](skills/generate-release-notes/SKILL.md) summarizes changes in a Salesforce deployment or branch using deployment history, work items, commits, and metadata changes.
 - [Skills directory](skills/) contains the installable skills.
