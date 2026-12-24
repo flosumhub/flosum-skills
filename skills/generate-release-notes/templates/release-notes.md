@@ -1,6 +1,6 @@
 # Release Notes
 
-**Release Date:** [YYYY-MM-DD] - [Deloyment completed date here]
+**Release Date:** [YYYY-MM-DD] - [Deployment completed date here]
 
 ---
 
